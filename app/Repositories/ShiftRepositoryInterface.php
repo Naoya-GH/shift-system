@@ -13,4 +13,7 @@ interface ShiftRepositoryInterface
 
     // 指定日について、$userIds に含まれるスタッフのみを confirmed の状態で割り当て直す（含まれないスタッフの既存行は削除）
     public function saveForDate(string $workDate, array $userIds, bool $confirmed): void;
+
+    // 指定スタッフの確定シフトを全て削除する（スタッフアカウント削除時に使う）
+    public function deleteForUser(int $userId): void;
 }

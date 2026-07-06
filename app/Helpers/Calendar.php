@@ -55,4 +55,10 @@ class Calendar
     {
         return (new DateTimeImmutable('now'))->format('Y-m-d');
     }
+
+    // 週の始まり（日曜）に合わせた曜日ラベル
+    public static function weekdayLabels(): array
+    {
+        return ['日', '月', '火', '水', '木', '金', '土'];
+    }
 }

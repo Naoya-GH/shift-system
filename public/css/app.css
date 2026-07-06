@@ -6,6 +6,7 @@
 
 html {
     font-size: 16px;
+    scroll-behavior: smooth;
 }
 
 body {
@@ -128,8 +129,7 @@ select {
 }
 
 /* 月ナビゲーション */
-.month-nav,
-.day-nav {
+.month-nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -137,9 +137,66 @@ select {
     gap: 8px;
 }
 
-.date-jump {
+.tab-nav {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.tab-link {
     flex: 1;
-    max-width: 160px;
+    text-align: center;
+    padding: 12px;
+    border-radius: 8px;
+    background: #eee;
+    text-decoration: none;
+    color: #222;
+    font-weight: bold;
+}
+
+.tab-link.is-active {
+    background: #2f6fb3;
+    color: #fff;
+}
+
+.overview-names {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 0.8rem;
+}
+
+.overview-name {
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 4px;
+    padding: 1px 4px;
+}
+
+.day-event-label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: bold;
+    border-radius: 3px;
+    padding: 1px 4px;
+    margin-bottom: 2px;
+    color: #fff;
+}
+
+.day-event-lunch {
+    background: #2e7d32;
+}
+
+.day-event-obanzai {
+    background: #e65100;
+}
+
+.day-event-custom {
+    background: #0288d1;
+}
+
+.day-time-text {
+    font-size: 0.75rem;
+    color: #555;
 }
 
 /* カレンダーグリッド */
@@ -168,6 +225,119 @@ select {
     margin-bottom: 4px;
 }
 
+/* シフト希望提出：タップで開く日別エディター */
+.hint-text {
+    color: #555;
+    font-size: 0.9rem;
+}
+
+.day-editor {
+    padding: 0;
+}
+
+.day-editor summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 6px;
+    min-height: 66px;
+}
+
+.day-editor summary::-webkit-details-marker {
+    display: none;
+}
+
+.day-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    margin-top: 4px;
+}
+
+.day-summary .status-badge {
+    padding: 2px 6px;
+    font-size: 0.8rem;
+    margin-right: 0;
+}
+
+.slot-editor {
+    padding: 8px 6px;
+    border-top: 1px solid #eee;
+}
+
+.slot-name {
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+}
+
+.time-range {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.time-range label {
+    flex: 1;
+    margin-bottom: 0;
+    font-size: 0.85rem;
+}
+
+.time-range select {
+    margin-top: 2px;
+    padding: 10px;
+}
+
+.status-option.is-selected {
+    outline: 3px solid #2f6fb3;
+}
+
+/* 曜日ヘッダー・土日祝日の表示 */
+.calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    margin-bottom: 6px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.weekday-sun {
+    color: #d9453a;
+}
+
+.weekday-sat {
+    color: #2f6fb3;
+}
+
+.calendar-date.is-sunday {
+    color: #d9453a;
+}
+
+.calendar-date.is-saturday {
+    color: #2f6fb3;
+}
+
+.holiday-name {
+    display: block;
+    font-size: 0.7rem;
+    color: #d9453a;
+    line-height: 1.2;
+}
+
+.holiday-name-inline {
+    font-size: 0.85rem;
+    color: #d9453a;
+}
+
+.calendar-day.day-holiday-bg {
+    background: #fdeceb;
+}
+
+.calendar-day.day-saturday-bg {
+    background: #eaf2fb;
+}
+
 .status-options {
     display: flex;
     gap: 4px;
@@ -193,10 +363,6 @@ select {
 
 .status-option-maybe {
     background: #fdf1c5;
-}
-
-.status-option-ng {
-    background: #f8d7d7;
 }
 
 .memo-input {
@@ -232,6 +398,65 @@ select {
     font-size: 0.95rem;
 }
 
+.reorder-cell {
+    display: flex;
+    gap: 4px;
+}
+
+.reorder-form,
+.rename-form {
+    margin-bottom: 0;
+}
+
+.actions-cell {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.btn-reorder {
+    width: 40px;
+    height: 40px;
+    font-size: 1.1rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #f5f5f5;
+    cursor: pointer;
+}
+
+.btn-reorder:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.btn-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    padding: 0 14px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.btn-action-rename {
+    background: #e3f2fd;
+    color: #0d47a1;
+    border-color: #90caf9;
+}
+
+.btn-action-delete {
+    background: #fdecec;
+    color: #b71c1c;
+    border-color: #e0a0a0;
+}
+
 .status-badge {
     display: inline-block;
     padding: 4px 10px;
@@ -248,37 +473,26 @@ select {
     background: #fdf1c5;
 }
 
-.status-badge-ng {
-    background: #f8d7d7;
-}
-
 .status-badge-none {
     background: #eee;
     color: #888;
 }
 
+.time-text {
+    font-size: 0.85rem;
+    color: #555;
+    margin-right: 6px;
+}
+
 .memo-text {
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     color: #555;
 }
 
-.assign-toggle {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 1rem;
-}
-
-.assign-toggle input {
-    width: 22px;
-    height: 22px;
-}
-
-.confirmed-badge {
-    display: inline-block;
-    margin-top: 4px;
+.slot-label {
+    font-weight: bold;
     font-size: 0.85rem;
-    color: #2f6fb3;
+    margin-right: 4px;
 }
 
 .form-actions {
@@ -291,8 +505,239 @@ select {
     flex: 1;
 }
 
+.form-actions-sticky {
+    position: sticky;
+    bottom: 0;
+    background: #f5f5f5;
+    padding: 10px 0;
+}
+
+.form-actions-sticky .back-to-top {
+    flex: 0 0 auto;
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+/* オーナー：シフト作成（日付ごとのカード） */
+.day-card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+.day-card-header {
+    background: #f0f0f0;
+    padding: 8px 12px;
+    font-weight: bold;
+}
+
+.day-label-editor {
+    margin-top: 8px;
+    font-weight: normal;
+}
+
+.day-label-editor summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-bottom: 4px;
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 8px 14px;
+    border-radius: 20px;
+    background: #eee;
+    border: 1px solid #ddd;
+}
+
+.day-label-editor summary::-webkit-details-marker {
+    display: none;
+}
+
+.day-label-editor summary .day-event-label {
+    display: inline-block;
+    margin-bottom: 0;
+    margin-left: 4px;
+}
+
+.day-card-empty {
+    padding: 12px;
+    margin: 0;
+}
+
+.day-label-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.day-label-chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 0;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    background: #eee;
+    border: 2px solid transparent;
+}
+
+.day-label-chip input {
+    width: 20px;
+    height: 20px;
+}
+
+.day-label-chip-lunch {
+    background: #d7f4dd;
+}
+
+.day-label-chip-lunch:has(input:checked) {
+    border-color: #2e7d32;
+}
+
+.day-label-chip-obanzai {
+    background: #ffe0b2;
+}
+
+.day-label-chip-obanzai:has(input:checked) {
+    border-color: #e65100;
+}
+
+.day-label-custom-input {
+    padding: 10px;
+    font-size: 0.95rem;
+    border: 2px solid #81d4fa;
+}
+
+.is-sunday-card .day-card-header {
+    background: #fdeceb;
+}
+
+.is-saturday-card .day-card-header {
+    background: #eaf2fb;
+}
+
+.day-card-list {
+    list-style: none;
+    margin: 0;
+    padding: 8px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 8px;
+}
+
+.staff-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 10px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+}
+
+.staff-row.is-confirmed {
+    background: #eaf4ff;
+}
+
+.staff-row-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 0;
+    font-weight: bold;
+}
+
+.staff-row-checkbox input {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.staff-row-detail {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    font-size: 0.9rem;
+}
+
+.request-line {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2px;
+}
+
+/* オーナー：月間ミニカレンダー（○人数の一覧・タップでその日のカードへ移動） */
+a.overview-day {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.ok-count,
+.maybe-count {
+    display: block;
+    margin-top: 4px;
+    font-weight: bold;
+}
+
+.ok-count {
+    color: #2f6fb3;
+}
+
+.maybe-count {
+    color: #b8860b;
+}
+
 @media (min-width: 700px) {
     .app-main {
         max-width: 900px;
     }
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+}
+
+.modal-overlay[hidden] {
+    display: none;
+}
+
+.modal-box {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    width: 100%;
+    max-width: 360px;
+}
+
+.modal-box h3 {
+    margin-top: 0;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.modal-actions .btn {
+    flex: 1;
 }

@@ -3,13 +3,13 @@ declare(strict_types=1);
 
 namespace App\Helpers;
 
-// shift_requests.status（ok/maybe/ng）と画面表示用の記号（○/△/×）の対応をここに集約する
+// shift_requests.status（ok/maybe）と画面表示用の記号（○/△）の対応をここに集約する
+// ×（出勤不可）は選択肢として持たず、希望が未提出であることをもって不可とみなす
 class ShiftStatus
 {
     private const LABELS = [
         'ok'    => '○',
         'maybe' => '△',
-        'ng'    => '×',
     ];
 
     public static function label(string $status): string

@@ -3,6 +3,7 @@ declare(strict_types=1);
 /** @var \App\Models\User|null $currentUser */
 /** @var string $content */
 
+use App\Helpers\Csrf;
 use App\Helpers\Flash;
 
 $flash = Flash::get();
@@ -12,8 +13,9 @@ $flash = Flash::get();
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf-token" content="<?= htmlspecialchars(Csrf::token(), ENT_QUOTES, 'UTF-8') ?>">
 <title>シフト管理システム</title>
-<link rel="stylesheet" href="/css/app.css">
+<link rel="stylesheet" href="/css/app.css?v=<?= filemtime(APP_ROOT . '/public/css/app.css') ?>">
 </head>
 <body>
 <header class="app-header">
@@ -37,6 +39,6 @@ $flash = Flash::get();
 <?php endif; ?>
 <?= $content ?>
 </main>
-<script src="/js/app.js"></script>
+<script src="/js/app.js?v=<?= filemtime(APP_ROOT . '/public/js/app.js') ?>"></script>
 </body>
 </html>

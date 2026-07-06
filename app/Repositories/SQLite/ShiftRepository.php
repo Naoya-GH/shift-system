@@ -88,6 +88,12 @@ class ShiftRepository implements ShiftRepositoryInterface
         }
     }
 
+    public function deleteForUser(int $userId): void
+    {
+        $stmt = $this->pdo->prepare('DELETE FROM shifts WHERE user_id = :user_id');
+        $stmt->execute(['user_id' => $userId]);
+    }
+
     private function toModel(array $row): Shift
     {
         return new Shift(

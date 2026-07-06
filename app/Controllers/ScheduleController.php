@@ -5,21 +5,31 @@ namespace App\Controllers;
 
 use App\Helpers\Calendar;
 use App\Services\AuthService;
+use App\Services\DayLabelService;
 use App\Services\StaffScheduleService;
 
 class ScheduleController extends Controller
 {
     public function show(): void
     {
-        $yearMonth = $_GET['month'] ?? Calendar::currentMonth();
-        $userId    = (new AuthService())->currentUser()->id;
+        $yearMonth = (string) ($_GET['month'] ?? Calendar::currentMonth());
+        $tab       = ($_GET['tab'] ?? 'mine') === 'all' ? 'all' : 'mine';
+        $service   = new StaffScheduleService();
 
-        $schedule = (new StaffScheduleService())->getMonthSchedule($userId, $yearMonth);
-
-        $this->render('staff/schedule', [
+        $data = [
             'yearMonth' => $yearMonth,
             'weeks'     => Calendar::weeksGrid($yearMonth),
-            'schedule'  => $schedule,
-        ]);
+            'tab'       => $tab,
+        ];
+
+        if ($tab === 'all') {
+            $data['overview']  = $service->getMonthOverview($yearMonth);
+            $data['dayLabels'] = (new DayLabelService())->getMonthLabels($yearMonth);
+        } else {
+            $userId           = (new AuthService())->currentUser()->id;
+            $data['schedule'] = $service->getMonthSchedule($userId, $yearMonth);
+        }
+
+        $this->render('staff/schedule', $data);
     }
 }

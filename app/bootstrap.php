@@ -18,6 +18,12 @@ spl_autoload_register(function (string $class): void {
 });
 
 // セッション開始
+// HTTPSでアクセスされている場合のみCookieにsecure属性を付ける
+// （ロリポップ等の共有ホスティングでリバースプロキシ配下にある場合も考慮しX-Forwarded-Protoも見る）
+$isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+    || (($_SERVER['SERVER_PORT'] ?? null) == 443)
+    || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+
 $sess = $appConfig['session'];
 session_name($sess['name']);
 if (session_status() === PHP_SESSION_NONE) {
@@ -25,5 +31,6 @@ if (session_status() === PHP_SESSION_NONE) {
         'cookie_lifetime' => $sess['lifetime'],
         'cookie_httponly' => true,
         'cookie_samesite' => 'Lax',
+        'cookie_secure'   => $isHttps,
     ]);
 }
